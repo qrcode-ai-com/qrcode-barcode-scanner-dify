@@ -2,7 +2,7 @@
   "schema": "qrscan-dify-stage/1",
   "engine": {
     "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
-    "revision": "b2edc1726dbb2dbd2a20c4a07f329fa971e01e14"
+    "revision": "f6750d522215f7bbf7edd9cc2cea2da7bc3f14e7"
   },
   "satellite": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-dify",
   "files": {
@@ -11,16 +11,16 @@
     ".gitignore": "742db5239d021459b971b0ac06d921e517717ccb0ea77f144f8a5df20e80d17f",
     "LICENSE": "f4d433b564117e27b6aaf8f2902f2200368f57bb2d8286129c2f1774c000295a",
     "PRIVACY.md": "61a7c10c6e5fe3ea4e1fd34ff7b299a2225c3eb508fc0f6af9db8d1ac395abdf",
-    "README.md": "28da3275db705e6764399e623af3b489e31a9c54715b841ed66a0631cbc87fb8",
+    "README.md": "8f84652510c8e2564c037f9b9a98b64111d4d1ca51ad254343281fc358ba7b39",
     "_assets/icon.svg": "61179e1113fa0dc759805f3887abfb9db6f4f980df4eae85dd8b8f73647aa694",
     "main.py": "feb5e5231aa87ed8185479ff31567e02ea86856279a593fe283ac7029e0a9f9d",
-    "manifest.yaml": "9dcf8e110a0f3177bba175dd098761216c24671f0cee9a540faef8ec9cce99f4",
+    "manifest.yaml": "1d2cf82d62cf8648726effbb36b3759742213b855a681e51c952b13585e72005",
     "provider/qrcode_barcode_scanner.py": "4f6b751f9d0b8ac60e2adb46428b4095c288ab4ec3909bed0daf40d90f8216c2",
     "provider/qrcode_barcode_scanner.yaml": "a14ae85ea0ecfd08056a1c2d0856c9af03eaead00aebf7da71994b221493c3f9",
     "readme/README_ja_JP.md": "06d5fa3f7b6847b227b593251e77f1b965478ef9de63420be81b024bc6f27a29",
     "readme/README_pt_BR.md": "05e7a2a6410f645e4d0b12c42e9c7f1788ad82134dcc248f0a02c22968dc771a",
     "readme/README_zh_Hans.md": "9f6400eef6584647e3ece4cd0250f16e82a1e05bc184b32952e98b0e995fc366",
-    "requirements.txt": "3b5eea37a22c9872eaa85e13bc4bc18ac47b2277b5a8282d6d7074f7a272cf0a",
+    "requirements.txt": "b8d1c46170d961203bb1108f10b45db312cfd62849ccad4821592823d36d9e53",
     "template/LISTING.md": "31695065cb2fd98e2e260eb65c960266d6bf65586b8203effa53d28f57b50428",
     "template/TEMPLATE.md": "b2007a574617d4aef240db7f54c6fb977b89c1290e0a4000588073aaf4aee338",
     "template/qr-and-barcode-reader.ja.yml": "dfdd79caf2643a7ddbcadf4e878ae43295e4eaacc57d1f4a9e8beb54a04a58c0",
@@ -30,8 +30,8 @@
     "tests/fixtures/clean/gen_v5_q.png": "1dc399cad19623a145b20251cf1c0da42ea4f54fd79871a4dd796c9554822dd6",
     "tests/fixtures/symbology/mixed-code128-qr.png": "c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8",
     "tests/requirements.txt": "6b03d54e739b054fda0d4b71eeb4a2bb9b9018d183c2dc2338e910030058d70d",
-    "tests/template_in_dify.py": "9991dc6e36369d0007fa575e3fbe05a7bef078d64d504a9dac437bdf119612bf",
-    "tests/test_plugin.py": "59300a9bd2eb526a36892123321c6ffb0ad6314401fe5d9b96abbc85f327cd69",
+    "tests/template_in_dify.py": "2736bc1ad0a901adb15040490a2a8aeee6265ce912105276784f38ba04bc18b8",
+    "tests/test_plugin.py": "d36867d12b7d649b0db10e4c03e403cdcb0e2ba16d9bf99582eeac40469c4244",
     "tests/test_template.py": "ef625598af99d3a14d0065fb6e842674f2b84279d8166dfa49addb11a86293cb",
     "tools/scan_image.py": "c5832930e35fd240e0cbaf747e07cb8b138b3f26877481aab6e443ae2917b338",
     "tools/scan_image.yaml": "17e37c6990446c4487937659bf83d85c868f062aaa38068fec1947190864560e"
