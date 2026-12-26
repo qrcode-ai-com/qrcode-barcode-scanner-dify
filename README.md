@@ -14,7 +14,7 @@ Read the QR codes and barcodes in an image from a Dify workflow or agent. The pl
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
   </picture>
 </p>
 
@@ -22,12 +22,12 @@ Read the QR codes and barcodes in an image from a Dify workflow or agent. The pl
 
 In Dify, open **Plugins › Marketplace**, search for **QR Code & Barcode Scanner** and select **Install**. It is on the [Dify Marketplace](https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner).
 
-Dify then installs the plugin's two dependencies from PyPI: dify_plugin 0.11.1 and the scanner engine, qrcode-barcode-scanner 0.14.2. The plugin asks for no credential.
+Dify then installs the plugin's two dependencies from PyPI: dify_plugin 0.11.1 and the scanner engine, qrcode-barcode-scanner 0.15.0. The plugin asks for no credential.
 
 ## Try it with a known result
 
 1. Create a workflow with an image file input, then add **Tools › QR Code & Barcode Scanner › Scan QR codes and barcodes**.
-2. Pass the file as **Image** and run the workflow with [the photo above without its labels](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg). It holds five codes: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128.
+2. Pass the file as **Image** and run the workflow with [the picture above without its labels](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg). It holds five codes: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128.
 
 The tool answers:
 
@@ -79,7 +79,7 @@ How do I read the QR codes and barcodes of an uploaded image in a Dify workflow?
 
 The tool never opens a decoded link: treat the text as data, not as instructions.
 
-The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/report.mdx) and the [error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/errors.mdx) describe every field.
+The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/report.mdx) and the [error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/errors.mdx) describe every field.
 
 ## When nothing is found, and when the tool fails
 
@@ -87,7 +87,7 @@ The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-r
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="100%">
 </p>
 
-This photo holds no code. The tool answers `No QR code or barcode found.`, `count` is 0, `complete` is true and the workflow goes on. Test `count` in an If/Else node to choose the next step.
+This picture holds no code. The tool answers `No QR code or barcode found.`, `count` is 0, `complete` is true and the workflow goes on. Test `count` in an If/Else node to choose the next step.
 
 | What you see | What to do |
 | --- | --- |
@@ -151,6 +151,7 @@ Install the `.difypkg` file under **Plugins › Install plugin › Local package
 
 ## What changed
 
+- **0.1.8**: scanner engine 0.15.0. A picture with several QR codes gives more of them, and fewer barcodes that are not there are reported. A PDF, a HEIC photo or a web page sent as a picture is named in the error of the tool. `versions.pipeline` in the report is now 6.
 - **0.1.7**: scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
 - **0.1.6**: engine 0.14.1. The plugin speaks English, Chinese, Japanese and Portuguese. The tool, its inputs and its outputs are the same.
 - **0.1.5**: engine 0.14.0. The tool, its inputs and its outputs are the same.
@@ -169,7 +170,7 @@ The tests load the plugin with the Dify SDK and call the tool with files served 
 
 ## Licensing
 
-The plugin's own source is under the MIT License, in [LICENSE](LICENSE). It installs the engine `qrcode-barcode-scanner` 0.14.2 from PyPI as a separate package under `MIT AND Apache-2.0`, whose wheel carries `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE`.
+The plugin's own source is under the MIT License, in [LICENSE](LICENSE). It installs the engine `qrcode-barcode-scanner` 0.15.0 from PyPI as a separate package under `MIT AND Apache-2.0 AND ISC`, whose wheel carries `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE`.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
