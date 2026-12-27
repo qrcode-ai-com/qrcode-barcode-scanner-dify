@@ -95,6 +95,7 @@ This picture holds no code. The tool answers `No QR code or barcode found.`, `co
 | `complete` is false | The time limit ended the scan. Raise `budget_ms`, or set it to 0. |
 | `[QRS-001]` | The file is not an image, or it is broken. Send a PNG, JPEG, WebP or GIF file. |
 | `[QRS-002]` | The image has more than 4096 pixels on one side. Make it smaller. |
+| `Invalid file URL`, then `Request URL is missing an 'http://' or 'https://' protocol` | Your self-hosted Dify gave no address for the picture. Set `INTERNAL_FILES_URL`, as the [questions](#questions) below explain. |
 
 An error stops the tool node, so a workflow can send it to its failure branch.
 
@@ -106,7 +107,7 @@ An error stops the tool node, so a workflow can send it to its failure branch.
 
 **Can it make a QR code?** No, it only reads. Make one with the generators linked above.
 
-**Does it work on a self-hosted Dify?** Yes. Install it from the Marketplace, or [from a package you build](#install-without-the-marketplace).
+**Does it work on a self-hosted Dify?** Yes. Install it from the Marketplace, or [from a package you build](#install-without-the-marketplace). The plugin fetches each picture at an address that your Dify gives it. A Dify in Docker gives none until you set one, and the tool stops on `Invalid file URL`. Add the line `INTERNAL_FILES_URL=http://api:5001` to `docker/.env`, then run `docker compose up -d` in that folder: this is tested on Dify 1.21.1. [`INTERNAL_FILES_URL`](https://docs.dify.ai/en/self-host/deploy/configuration/environments#internal_files_url) is the address that Dify's own services use. [`FILES_URL`](https://docs.dify.ai/en/self-host/deploy/configuration/environments#files_url) alone works too, with the address of your Dify, but Dify also uses it for the addresses it gives to your browser.
 
 ## Guides, and scanning without Dify
 
@@ -178,10 +179,10 @@ Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode
 
 ## Source license
 
-Project-authored scanner code and documentation in this checkout are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute this source in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
+The code and documentation written for this project are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute them in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
 
 Retained third-party code, dependencies, artwork and test data keep their own licenses and notices. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains these component boundaries; the project license does not assign a license to an unrelated platform or service.
 
-Published archives retain the license shipped with their version. A pinned engine, adapter or bundle may therefore have different terms from this working source. Read its packaged license and the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) before reuse. The source change does not replace an archive or publish a new version.
+Published archives retain the license shipped with their version, and the engine a package installs or contains can have other terms than the package itself. Read the license files of the version you install; the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) covers the older ones.
 
 <!-- /qrscan-source-license:v1 -->
